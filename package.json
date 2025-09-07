@@ -1,0 +1,24 @@
+{
+  "name": "ui5-frontend",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "ui5 serve --open index.html"
+  },
+  "devDependencies": {
+    "@ui5/cli": "*",
+        "ui5-middleware-cfdestination": "^3.0.0",
+    "ui5-middleware-livereload": "^3.1.2",
+    "ui5-middleware-route-proxy": "*",
+    "ui5-middleware-simpleproxy": "^3.4",
+    "ui5-task-nwabap-deployer": "*",
+    "ui5-task-zipper": "^3.4.2"
+  },
+  "ui5": {
+    "dependencies": [
+      "ui5-middleware-livereload",
+      "ui5-middleware-cfdestination",
+      "ui5-task-zipper",
+      "ui5-middleware-simpleproxy"
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Hybrid App - Master (Freestyle) + Details (Annotations)</title>
+
+    <!-- UI5 bootstrap -->
+    <script
+      id="sap-ui-bootstrap"
+     	src="https://sapui5.hana.ondemand.com/resources/sap-ui-core.js"
+      data-sap-ui-theme="sap_fiori_3"
+      data-sap-ui-resourceroots='{
+        "my.hybrid": "./"
+      }'
+      data-sap-ui-compatVersion="edge"
+      data-sap-ui-oninit="module:sap/ui/core/ComponentSupport"
+      data-sap-ui-async="true"
+      data-sap-ui-frameOptions="trusted">
+    </script>
+    <style>
+			html, body { height: 100%; }
+		</style>
+  </head>
+
+  <body class="sapUiBody">
+		<div 
+			data-sap-ui-component 
+			data-name="my.hybrid" 
+			data-id="container" 
+			data-settings='{"id" : "settings-ui"}'
+			data-height="100%"
+			style="height: 100%"
+			>
+		</div>
+	</body>
+</html>

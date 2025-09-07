@@ -1,0 +1,44 @@
+specVersion: '2.2'
+metadata:
+  name: my.hibrid
+type: application
+resources:
+  configuration:
+    propertiesFileSourceEncoding: UTF-8
+    paths:
+      webapp: webapp
+framework:
+  name: SAPUI5
+  version: 1.116.0
+  libraries:
+    - name: sap.ui.core
+    - name: sap.m
+builder:
+  customTasks:   
+    -  name: ui5-task-zipper
+       afterTask: uglify
+       configuration:
+         includeDependencies: false
+         archiveName: uimodule
+server:
+  customMiddleware:
+    - name: ui5-middleware-livereload
+      afterMiddleware: compression
+      configuration:
+        debug: true
+        ext: "js,xml,json"
+        port: 35730
+        path: "webapp"
+    - name: ui5-middleware-cfdestination
+      afterMiddleware: compression
+      configuration:
+        debug: true
+        authenticationMethod: none
+        allowServices: true
+        port: 5000
+        xsappJson: xs-app.json
+        destinations: 
+          - name: "services-api"
+            url: "http://localhost:4004"
+
+          

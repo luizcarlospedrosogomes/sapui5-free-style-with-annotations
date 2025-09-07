@@ -1,0 +1,19 @@
+{
+  "welcomeFile": "/index.html",
+  "authenticationMethod": "none",
+  "routes": [
+    {
+      "source": "^/user-api/currentUser$",
+      "target": "/currentUser",
+      "service":"sap-approuter-userapi"
+    },
+    {
+      "source": "/services-api/(.*)$",
+      "target": "/$1",
+      "authenticationType": "none",
+      "destination": "services-api",
+      "csrfProtection": false
+    }
+ 
+  ]
+}

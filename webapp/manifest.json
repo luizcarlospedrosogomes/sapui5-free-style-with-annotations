@@ -1,0 +1,147 @@
+{
+  "_version": "1.8.0",
+  "sap.app": {
+    "id": "my.hybrid",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": { "version": "1.0.0" },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "dataSources": {
+      "mainService": {
+        "uri": "./services-api/logs-service/",
+        "type": "OData",
+        "settings": { "odataVersion": "4.0" }
+      }
+    }
+  },
+  "sap.ui5": {
+    "dependencies": {
+      "minUI5Version": "1.105.0",
+      "libs": {
+        "sap.fe.templates": {},
+        "sap.f": {},
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "rootView": {
+      "viewName": "sap.fe.templates.RootContainer.view.Fcl",
+      "type": "XML",
+      "async": true,
+      "id": "app"
+    },
+   
+    "models": {
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+      "synchronizationMode": "None",
+      "operationMode": "Server"
+    }
+      },
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": { "bundleName": "my.hybrid.i18n.i18n" }
+      }
+    },
+     "routing": {
+      "config": {
+        "flexibleColumnLayout": {
+          "defaultTwoColumnLayoutType": "TwoColumnsBeginExpanded",
+          "defaultThreeColumnLayoutType": "ThreeColumnsMidExpanded"
+        },
+        "routerClass": "sap.f.routing.Router"
+      },
+      "routes": [
+        {
+          "pattern": ":?query:",
+          "name": "LogsList",
+          "target": [
+            "LogsList"
+          ]
+        },
+        {
+          "pattern": "Logs({key}):?query:",
+          "name": "LogsObjectPage",
+          "target": [
+            "LogsObjectPage"
+          ]
+        }
+      ],
+      "targets": {
+         "LogsList": {
+          "type": "Component",
+          "id": "LogsList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "content": {
+                "body": {
+                  "sections": {
+                    "Order": {
+                      "template": "bookshopui.ext.fragment.Order",
+                      "position": {
+                        "placement": "After",
+                        "anchor": "GeneratedFacet1"
+                      },
+                      "title": "Logs"
+                    }
+                   
+                  }
+                }
+              },
+            "settings": {
+              "initialLoad": true,
+              "contextPath": "/logs",
+
+              "navigation": {
+                "LogsObjectPage": {
+                  "detail": {
+                    "route": "LogsObjectPage"
+                  }
+                }
+              },
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable"
+                  }
+                }
+              }
+            }
+          },
+          "controlAggregation": "beginColumnPages",
+          "contextPattern": ""
+        },
+        "LogsObjectPage": {
+          "type": "Component",
+          "id": "LogsObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "editableHeaderContent": false,
+              "contextPath": "/logs",
+              "content": {
+                "body": {
+                  "sections": {
+                    "Order": {
+                      "template": "my.hybrid.fragment.Order",
+                      "position": {
+                        "placement": "After",
+                        "anchor": "GeneratedFacet1"
+                      },
+                      "title": "Logs"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "controlAggregation": "pages",
+          "contextPattern": "/Logs({key})"
+        }
+      }
+    }      
+  }
+}
